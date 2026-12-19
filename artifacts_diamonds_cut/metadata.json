@@ -1,0 +1,120 @@
+{
+  "classes": [
+    "Fair",
+    "Good",
+    "Ideal",
+    "Premium",
+    "Very Good"
+  ],
+  "class_to_id": {
+    "Fair": 0,
+    "Good": 1,
+    "Ideal": 2,
+    "Premium": 3,
+    "Very Good": 4
+  },
+  "feature_columns": [
+    "carat",
+    "color",
+    "clarity",
+    "depth",
+    "table",
+    "price",
+    "x",
+    "y",
+    "z"
+  ],
+  "transformed_feature_order": [
+    "num__carat",
+    "num__depth",
+    "num__table",
+    "num__price",
+    "num__x",
+    "num__y",
+    "num__z",
+    "cat__color_D",
+    "cat__color_E",
+    "cat__color_F",
+    "cat__color_G",
+    "cat__color_H",
+    "cat__color_I",
+    "cat__color_J",
+    "cat__clarity_I1",
+    "cat__clarity_IF",
+    "cat__clarity_SI1",
+    "cat__clarity_SI2",
+    "cat__clarity_VS1",
+    "cat__clarity_VS2",
+    "cat__clarity_VVS1",
+    "cat__clarity_VVS2"
+  ],
+  "config": {
+    "widths": [
+      128,
+      64
+    ],
+    "dropout": 0.25,
+    "l2": 0.001,
+    "scaler": "robust",
+    "class_weight": false,
+    "best_epoch": 56
+  },
+  "validation_comparison": [
+    {
+      "model": "ANN (128, 64) robust weights=False",
+      "accuracy": 0.8020022246941045,
+      "f1_macro": 0.7946052190167352,
+      "f1_weighted": 0.7999319719276836,
+      "precision_macro": 0.8182074582500729,
+      "recall_macro": 0.7757685048492189
+    },
+    {
+      "model": "ANN (256, 128, 64) robust weights=True",
+      "accuracy": 0.7969348659003831,
+      "f1_macro": 0.7915313621532765,
+      "f1_weighted": 0.7948917506782082,
+      "precision_macro": 0.7829315560390457,
+      "recall_macro": 0.806598668545081
+    },
+    {
+      "model": "ANN (256, 128, 64) standard weights=True",
+      "accuracy": 0.7948337659127426,
+      "f1_macro": 0.7895294479961714,
+      "f1_weighted": 0.7924177502326084,
+      "precision_macro": 0.7790428740604807,
+      "recall_macro": 0.8072605220269008
+    },
+    {
+      "model": "ANN (128, 64) standard weights=False",
+      "accuracy": 0.7869237424298603,
+      "f1_macro": 0.7701198116958277,
+      "f1_weighted": 0.7828059082071003,
+      "precision_macro": 0.7939229018890595,
+      "recall_macro": 0.7513265945230234
+    },
+    {
+      "model": "Logistic regression",
+      "accuracy": 0.6566555431961438,
+      "f1_macro": 0.5577185664658026,
+      "f1_weighted": 0.6354443414568149,
+      "precision_macro": 0.649324197454232,
+      "recall_macro": 0.5344120473306606
+    },
+    {
+      "model": "Majority baseline",
+      "accuracy": 0.3995797800024719,
+      "f1_macro": 0.11419992935358532,
+      "f1_weighted": 0.22815991323701726,
+      "precision_macro": 0.07991595600049438,
+      "recall_macro": 0.2
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.7919911012235817,
+    "f1_macro": 0.787361658731841,
+    "f1_weighted": 0.7903784940081083,
+    "precision_macro": 0.813294728689349,
+    "recall_macro": 0.7672726134835394
+  },
+  "seed": 42
+}
