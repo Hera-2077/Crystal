@@ -316,7 +316,7 @@ if section == "Prédiction":
                     st.bar_chart(chart, color="#d8bd82", height=285)
                 st.caption("Cette probabilité est une estimation du modèle, pas une garantie ni une certification gemmologique.")
             except Exception as exc:
-                st.error(f"La prédiction n’a pas pu être calculée. Vérifiez la compatibilité des artefacts et des colonnes. ({type(exc).__name__})")
+                st.error(f"La prédiction n’a pas pu être calculée ({type(exc).__name__}) : {exc}")
 
 if section == "Prédiction en lot":
     st.markdown('<div class="section-head"><div class="eyebrow">02 / Import structuré</div><h2>Prédiction en lot</h2><p>Chargez un fichier de mesures; les lignes invalides seront isolées avec leur motif de rejet.</p></div>', unsafe_allow_html=True)
@@ -343,7 +343,7 @@ if section == "Prédiction en lot":
                         st.dataframe(result, use_container_width=True)
                         st.download_button("Télécharger les prédictions CSV", result.to_csv(index=False).encode("utf-8-sig"), "predictions_diamonds.csv", "text/csv")
                     except Exception as exc:
-                        st.error(f"Impossible de traiter les lignes valides avec ces artefacts ({type(exc).__name__}).")
+                        st.error(f"Impossible de traiter les lignes valides avec ces artefacts ({type(exc).__name__}) : {exc}")
         except Exception as exc:
             st.error(f"Lecture CSV impossible. Vérifiez le séparateur et l’encodage du fichier ({type(exc).__name__}).")
 
