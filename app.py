@@ -17,7 +17,7 @@ st.set_page_config(page_title="Diamond Cut Studio", page_icon="◇", layout="wid
 
 DEFAULT_ARTIFACT_DIR = Path(os.getenv("DIAMONDS_ARTIFACT_DIR", "artifacts_diamonds_cut"))
 DEFAULT_CSV_PATH = Path(os.getenv("DIAMONDS_CSV", "diamonds.csv"))
-MODEL_FILE = "diamonds_cut_ann.h5"
+WEIGHTS_FILE = "diamonds_cut_ann_weights.npz"
 PREPROCESSOR_FILE = "preprocessor.joblib"
 METADATA_FILE = "metadata.json"
 FALLBACK_FEATURES = ["carat", "color", "clarity", "depth", "table", "price", "x", "y", "z"]
@@ -146,13 +146,30 @@ div[data-testid="stSidebar"] [data-baseweb="input"] > div:focus-within { border-
 @st.cache_resource(show_spinner=False)
 def load_artifacts(artifact_dir: str):
     folder = Path(artifact_dir).expanduser()
-    paths = {"model": folder / MODEL_FILE, "preprocessor": folder / PREPROCESSOR_FILE, "metadata": folder / METADATA_FILE}
+    paths = {"weights": folder / WEIGHTS_FILE, "preprocessor": folder / PREPROCESSOR_FILE, "metadata": folder / METADATA_FILE}
     missing = [f"{key}: {path}" for key, path in paths.items() if not path.is_file()]
     if missing:
         return None, None, None, missing
     try:
         metadata = json.loads(paths["metadata"].read_text(encoding="utf-8"))
-        model = tf.keras.models.load_model(paths["model"], compile=False)
+        config = metadata["config"]
+        classes = metadata["classes"]
+        input_dim = len(metadata["transformed_feature_order"])
+        inputs = tf.keras.Input(shape=(input_dim,), dtype="float32")
+        x = inputs
+        for width in config["widths"]:
+            x = tf.keras.layers.Dense(
+                int(width),
+                activation="relu",
+                kernel_regularizer=tf.keras.regularizers.l2(float(config["l2"])),
+            )(x)
+            x = tf.keras.layers.BatchNormalization()(x)
+            x = tf.keras.layers.Dropout(float(config["dropout"]))(x)
+        outputs = tf.keras.layers.Dense(len(classes), activation="softmax")(x)
+        model = tf.keras.Model(inputs=inputs, outputs=outputs)
+        with np.load(paths["weights"]) as archive:
+            weights = [archive[f"weight_{i:02d}"] for i in range(len(model.get_weights()))]
+        model.set_weights(weights)
         preprocessor = joblib.load(paths["preprocessor"])
         return model, preprocessor, metadata, []
     except Exception as exc:
@@ -248,7 +265,7 @@ if not model:
     st.warning("Le modèle attend ses fichiers sauvegardés. L’exploration reste disponible si le CSV est configuré.")
     with st.expander("Vérifier les artefacts requis", expanded=True):
         st.write("Dossier :", str(Path(artifact_dir).expanduser().resolve()))
-        st.code("\n".join([MODEL_FILE, PREPROCESSOR_FILE, METADATA_FILE]))
+        st.code("\n".join([WEIGHTS_FILE, PREPROCESSOR_FILE, METADATA_FILE]))
         for error in load_errors:
             st.error(error)
 
