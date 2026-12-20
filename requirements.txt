@@ -1,8 +1,7 @@
-tensorflow==2.15.0
-keras==2.15.0
-scikit-learn==1.9.1
 joblib==1.6.0
-pandas
-numpy
-pyarrow
-streamlit>=1.36,<2
+keras==2.15.0
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.9.1
+streamlit==1.68.0
+tensorflow==2.15.0
