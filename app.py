@@ -17,7 +17,7 @@ st.set_page_config(page_title="Diamond Cut Studio", page_icon="◇", layout="wid
 
 DEFAULT_ARTIFACT_DIR = Path(os.getenv("DIAMONDS_ARTIFACT_DIR", "artifacts_diamonds_cut"))
 DEFAULT_CSV_PATH = Path(os.getenv("DIAMONDS_CSV", "diamonds.csv"))
-MODEL_FILE = "diamonds_cut_ann.keras"
+MODEL_FILE = "diamonds_cut_ann.h5"
 PREPROCESSOR_FILE = "preprocessor.joblib"
 METADATA_FILE = "metadata.json"
 FALLBACK_FEATURES = ["carat", "color", "clarity", "depth", "table", "price", "x", "y", "z"]
